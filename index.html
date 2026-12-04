@@ -614,12 +614,133 @@
       box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
     }
 
+    /* Audio Playlist Player */
+    .audio-card {
+      background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .audio-now {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .audio-el {
+      width: 100%;
+      height: 44px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .audio-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .audio-nav-btns, .speed-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .audio-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .audio-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .audio-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chapter-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .chapter-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-align: right;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chapter-item:hover {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .chapter-item.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .chapter-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .chapter-item.active .chapter-num {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
     /* Responsive */
     @media (max-width: 680px) {
       .nav-tabs {
         grid-template-columns: repeat(2, 1fr);
       }
-      .grid-2, .calc-grid, .formula-row {
+      .grid-2, .calc-grid, .formula-row, .chapter-list {
         grid-template-columns: 1fr;
       }
       .hero h1 {
@@ -630,7 +751,7 @@
     /* Print / PDF Styling */
     @media print {
       body { background: #fff; padding-bottom: 0; }
-      .nav-wrap, .btn-print, #tab-calc, #tab-quiz { display: none !important; }
+      .nav-wrap, .btn-print, #tab-calc, #tab-quiz, .audio-card { display: none !important; }
       .section-panel { display: block !important; }
       .hero { background: #0f766e !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .card { box-shadow: none; break-inside: avoid; }
@@ -667,6 +788,38 @@
 
     <!-- TAB 1: LECTURE 1 -->
     <section id="tab-lec1" class="section-panel active">
+
+      <!-- Audio Lecture Player -->
+      <div class="audio-card">
+        <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
+          <h2 class="card-title">🎧 استمع للمحاضرة الأولى (مرتّبة بالتسلسل)</h2>
+          <span class="pill pill-teal">7 أجزاء • تشغيل متواصل</span>
+        </div>
+
+        <div class="audio-now">
+          <span id="audioTrackTitle">الجزء 1 من 7: المعادلة الأساسية لحساب الجرعات</span>
+        </div>
+
+        <audio id="lecAudio" class="audio-el" controls preload="metadata" src="audio/lec1_01.mp3">
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+
+        <div class="audio-controls-row">
+          <div class="audio-nav-btns">
+            <button class="audio-btn" onclick="prevTrack()">⏮ السابق</button>
+            <button class="audio-btn" onclick="nextTrack()">التالي ⏭</button>
+          </div>
+          <div class="speed-btns">
+            <span style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">السرعة:</span>
+            <button class="audio-btn active" onclick="setSpeed(1, this)">1x</button>
+            <button class="audio-btn" onclick="setSpeed(1.25, this)">1.25x</button>
+            <button class="audio-btn" onclick="setSpeed(1.5, this)">1.5x</button>
+            <button class="audio-btn" onclick="setSpeed(2, this)">2x</button>
+          </div>
+        </div>
+
+        <div id="chapterList" class="chapter-list"></div>
+      </div>
 
       <!-- Core Formula -->
       <div class="card">
@@ -1206,6 +1359,66 @@
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('open');
     }
+
+    // Audio Lecture Playlist
+    const lec1Tracks = [
+      { title: 'المعادلة الأساسية لحساب الجرعات', src: 'audio/lec1_01.mp3' },
+      { title: 'مثال عملي (1): Suprax (100 mg / 5 ml)', src: 'audio/lec1_02.mp3' },
+      { title: 'مثال عملي (2): E-Moxclav وتركيزات الكلافولانيك', src: 'audio/lec1_03.mp3' },
+      { title: 'مثال حسابي: E-Moxclav لحالة Otitis Media', src: 'audio/lec1_04.mp3' },
+      { title: 'مقدمة حساب جرعات الحقن (IM & IV)', src: 'audio/lec1_05.mp3' },
+      { title: 'مثال عملي (3): Ceftriaxone عضل (IM)', src: 'audio/lec1_06.mp3' },
+      { title: 'مثال عملي (4): Ceftriaxone وريد (IV في العناية)', src: 'audio/lec1_07.mp3' }
+    ];
+
+    let currentTrack = 0;
+    let currentSpeed = 1;
+    const audioEl = document.getElementById('lecAudio');
+
+    function renderChapters() {
+      const list = document.getElementById('chapterList');
+      list.innerHTML = lec1Tracks.map((t, i) =>
+        `<button class="chapter-item ${i === currentTrack ? 'active' : ''}" onclick="loadTrack(${i}, true)">
+          <span class="chapter-num">${i + 1}</span>
+          <span>${t.title}</span>
+        </button>`
+      ).join('');
+    }
+
+    function loadTrack(idx, autoPlay) {
+      currentTrack = idx;
+      audioEl.src = lec1Tracks[idx].src;
+      audioEl.playbackRate = currentSpeed;
+      document.getElementById('audioTrackTitle').textContent =
+        `الجزء ${idx + 1} من ${lec1Tracks.length}: ${lec1Tracks[idx].title}`;
+      renderChapters();
+      if (autoPlay) {
+        audioEl.play().catch(() => {});
+      }
+    }
+
+    function prevTrack() {
+      if (currentTrack > 0) loadTrack(currentTrack - 1, true);
+    }
+
+    function nextTrack() {
+      if (currentTrack < lec1Tracks.length - 1) loadTrack(currentTrack + 1, true);
+    }
+
+    function setSpeed(rate, btn) {
+      currentSpeed = rate;
+      audioEl.playbackRate = rate;
+      document.querySelectorAll('.speed-btns .audio-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    audioEl.addEventListener('ended', () => {
+      if (currentTrack < lec1Tracks.length - 1) {
+        loadTrack(currentTrack + 1, true);
+      }
+    });
+
+    renderChapters();
 
     // Initial calculation
     calculateDose();
