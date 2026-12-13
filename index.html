@@ -124,7 +124,7 @@
       border-radius: 14px;
       padding: 6px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       box-shadow: var(--shadow);
       border: 1px solid var(--border);
@@ -735,6 +735,59 @@
       color: #fff;
     }
 
+    /* Category Image Gallery */
+    .img-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .img-gallery-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s, transform 0.15s;
+    }
+
+    .img-gallery-item:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    .img-gallery-item img {
+      width: 100%;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      background: #fff;
+      padding: 4px;
+    }
+
+    .img-gallery-cap {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .img-gallery-cap small {
+      display: block;
+      color: var(--primary-dark);
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+      margin-top: 2px;
+    }
+
     /* Responsive */
     @media (max-width: 680px) {
       .nav-tabs {
@@ -742,6 +795,9 @@
       }
       .grid-2, .calc-grid, .formula-row, .chapter-list {
         grid-template-columns: 1fr;
+      }
+      .img-gallery {
+        grid-template-columns: repeat(2, 1fr);
       }
       .hero h1 {
         font-size: 1.4rem;
@@ -778,6 +834,7 @@
   <div class="nav-wrap">
     <nav class="nav-tabs">
       <button class="tab-btn active" onclick="switchTab('tab-lec1', this)">📘 المحاضرة 1: الجرعات</button>
+      <button class="tab-btn" onclick="switchTab('tab-lec2', this)">🌡️ المحاضرة 2: الباراسيتامول</button>
       <button class="tab-btn" onclick="switchTab('tab-calc', this)">🧮 حاسبة الجرعات</button>
       <button class="tab-btn" onclick="switchTab('tab-sheet', this)">⚡ الملخص السريع</button>
       <button class="tab-btn" onclick="switchTab('tab-quiz', this)">🩺 حالات للتدريب</button>
@@ -809,7 +866,7 @@
             <button class="audio-btn" onclick="prevTrack()">⏮ السابق</button>
             <button class="audio-btn" onclick="nextTrack()">التالي ⏭</button>
           </div>
-          <div class="speed-btns">
+          <div class="speed-btns" id="speedBtns1">
             <span style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">السرعة:</span>
             <button class="audio-btn active" onclick="setSpeed(1, this)">1x</button>
             <button class="audio-btn" onclick="setSpeed(1.25, this)">1.25x</button>
@@ -1141,7 +1198,279 @@
 
     </section>
 
-    <!-- TAB 2: CALCULATOR -->
+    <!-- TAB 2: LECTURE 2 (PARACETAMOL / ANTIPYRETICS) -->
+    <section id="tab-lec2" class="section-panel">
+
+      <!-- Audio Lecture 2 Player -->
+      <div class="audio-card">
+        <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
+          <h2 class="card-title">🎧 استمع للمحاضرة الثانية (خافضات الحرارة — الباراسيتامول)</h2>
+          <span class="pill pill-teal">7 أجزاء • تشغيل متواصل</span>
+        </div>
+
+        <div class="audio-now">
+          <span id="audioTrackTitle2">الجزء 1 من 7: مقدمة خافضات الحرارة والباراسيتامول</span>
+        </div>
+
+        <audio id="lec2Audio" class="audio-el" controls preload="metadata" src="audio/lec2_01.mp3">
+          متصفحك لا يدعم تشغيل الصوت.
+        </audio>
+
+        <div class="audio-controls-row">
+          <div class="audio-nav-btns">
+            <button class="audio-btn" onclick="prevTrack2()">⏮ السابق</button>
+            <button class="audio-btn" onclick="nextTrack2()">التالي ⏭</button>
+          </div>
+          <div class="speed-btns" id="speedBtns2">
+            <span style="font-size: 0.82rem; color: var(--muted); font-weight: 700;">السرعة:</span>
+            <button class="audio-btn active" onclick="setSpeed2(1, this)">1x</button>
+            <button class="audio-btn" onclick="setSpeed2(1.25, this)">1.25x</button>
+            <button class="audio-btn" onclick="setSpeed2(1.5, this)">1.5x</button>
+            <button class="audio-btn" onclick="setSpeed2(2, this)">2x</button>
+          </div>
+        </div>
+
+        <div id="chapterList2" class="chapter-list"></div>
+      </div>
+
+      <!-- Lec2 Card 1: Intro -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">1. أساسيات الباراسيتامول (Paracetamol — خافض الحرارة الأول)</h2>
+          <span class="pill pill-teal ltr">Antipyretic &amp; Analgesic</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>✅ ليه هو الاختيار الأول في الأطفال؟</h4>
+            <ul>
+              <li>أأمن خافض حرارة ومسكن ويُستخدم من <strong>اليوم الأول (Day 1)</strong>.</li>
+              <li>آمن تماماً في الـ <strong>Viral Infections</strong> (على عكس الـ <strong>Aspirin</strong> الممنوع كخافض حرارة في الأطفال).</li>
+              <li>متوفر بكل الأشكال الدوائية: <strong>Drops، Syrup، Suppositories، و IV</strong>.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>💊 الجرعة المحفوظة والتكرار</h4>
+            <ul>
+              <li><strong>الجرعة:</strong> المدى <code>10–15 mg/kg/dose</code>، وبنثبّت <strong><code>15 mg/kg/dose</code></strong>.</li>
+              <li><strong>سخونة بسيطة:</strong> أول يومين–3 أيام كل <strong>8 ساعات</strong> وبعدها عند اللزوم (<code>PRN</code>).</li>
+              <li><strong>سخونة مستمرة:</strong> كل <strong>6 ساعات</strong> وممكن حتى كل <strong>4 ساعات</strong> (طول ما الجرعة محسوبة بالوزن مفيش Toxicity).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lec2 Card 2: Oral Drops -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">2. أولاً: النقط الفموية (Oral Drops)</h2>
+          <div>
+            <span class="pill pill-amber ltr">100 mg / 1 ml</span>
+            <span class="pill pill-teal">لحديثي الولادة (Neonates)</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>📌 القاعدة والتركيز الثابت</h4>
+            <ul>
+              <li><strong>التركيز ثابت</strong> في كل النقط (Cetal / Abimol): <code>100 mg / 1 ml</code> (مفيش لخبطة).</li>
+              <li><strong>الجرعة:</strong> <strong>نقطة إلى نقطتين لكل كجم</strong> (<code>1–2 drops/kg</code>) كل <strong>4 إلى 6 ساعات</strong> عند اللزوم.</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>📝 مثال عملي (Neonate)</h4>
+            <ul>
+              <li>طفل حديث ولادة وزنه <strong>4 كجم</strong>:</li>
+              <li>ياخد <strong>من 4 إلى 8 نقط</strong> كل 4 إلى 6 ساعات عند اللزوم.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="img-gallery">
+          <div class="img-gallery-item">
+            <img src="images/lec2/cetal_drops_100.jpg" alt="Cetal Oral Drops 100 mg/1 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Cetal Oral Drops<small>100 mg / 1 ml</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lec2 Card 3: Oral Syrup / Suspension -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">3. ثانياً: الشراب (Oral Syrup / Suspension)</h2>
+          <span class="pill pill-blue">تركيزات متعددة — احسب بالمعادلة!</span>
+        </div>
+
+        <p>ليه في ناس بتقولك "تلت الوزن" وناس "نص الوزن"؟ عشان <strong>التركيزات بتختلف من دواء للتاني!</strong> الصح دايماً هو <strong>المعادلة الأساسية</strong>: <span class="math-inline">(15 × Weight × 5) / Drug Conc</span></p>
+
+        <div class="table-wrap" style="margin-top: 12px;">
+          <table>
+            <thead>
+              <tr>
+                <th>الصنف التجاري</th>
+                <th>التركيز</th>
+                <th>ملاحظة / تقريب سريع</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cetal</strong> • <strong>Temporal</strong></td>
+                <td><code>250 mg / 5 ml</code></td>
+                <td>تقريباً <strong>تلت الوزن</strong> (<span class="ltr">0.3 × Wt</span> لأن <span class="ltr">15×5/250 = 0.3</span>)</td>
+              </tr>
+              <tr>
+                <td><strong>Fevano</strong></td>
+                <td><code>200 mg / 5 ml</code></td>
+                <td>عوّض في المعادلة</td>
+              </tr>
+              <tr>
+                <td><strong>Abimol</strong></td>
+                <td><code>150 mg / 5 ml</code></td>
+                <td>تركيزه مختلف عن السيتال (<code>150</code> مش <code>250</code>)!</td>
+              </tr>
+              <tr>
+                <td><strong>Paragesic Baby</strong> • <strong>Pyral</strong></td>
+                <td><code>120 mg / 5 ml</code></td>
+                <td><strong>Paragesic Baby</strong> متوفر في الوحدة الصحية (الاتنين بحرف P) • تقريباً نص الوزن</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-tip">
+          <strong>📱 نصيحة د. أمنية (تطبيق DrugEye):</strong>
+          مش مطلوب تحفظ تركيزات كل الأصناف عشان متتلخبطش؛ اكتب اسم الدواء على <strong>DrugEye</strong> وهات التركيز (النقط، الشراب، أو اللبوس) وعوّض بالجرعة المحفوظة <code>15 mg/kg/dose</code>!
+        </div>
+
+        <div class="img-gallery">
+          <div class="img-gallery-item">
+            <img src="images/lec2/cetal_syrup_250.jpg" alt="Cetal 250 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Cetal Suspension<small>250 mg / 5 ml</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/temporal_syrup_250.jpg" alt="Temporal 250 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Temporal Suspension<small>250 mg / 5 ml</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/fevano_syrup_200.jpg" alt="Fevano 200 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Fevano Syrup<small>200 mg / 5 ml</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/abimol_syrup_150.jpg" alt="Abimol 150 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Abimol Syrup<small>150 mg / 5 ml</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/paragesic_baby_120.jpg" alt="Paragesic Baby 120 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Paragesic Baby (الوحدة)<small>120 mg / 5 ml</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/pyral_syrup_120.jpg" alt="Pyral 120 mg/5 ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Pyral Syrup<small>120 mg / 5 ml</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lec2 Card 4: Suppositories + Combination -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">4. ثالثاً: اللبوس (Suppositories) وقواعد التبديل الآمن</h2>
+          <span class="pill pill-amber">120 • 125 • 300 • 500 mg</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>📌 التركيزات وطريقة الحساب</h4>
+            <ul>
+              <li><strong>Cetal:</strong> <code>120 mg</code> و <code>300 mg</code></li>
+              <li><strong>Paramol:</strong> <code>125 mg</code> • <strong>Abimol:</strong> <code>300 mg</code> • <strong>Paragesic:</strong> <code>500 mg</code></li>
+              <li><strong>الحساب:</strong> وزن الطفل × <code>15 mg/kg</code> (مثال: وزن <strong>8 كجم</strong> ← <span class="math-inline">8 × 15 = 120 mg</span> ← لبوس <strong>Cetal 120 mg</strong>).</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>🔄 إمتى نعمل Combination؟</h4>
+            <ul>
+              <li>لو الحرارة <strong>Uncontrolled</strong> في أول يومين ← ممكن نبدّل بين <strong>لبوس كل 12 ساعة</strong> + <strong>شراب كل 8 ساعات</strong>.</li>
+              <li>الباراسيتامول تأثيره أكثر على الـ <strong>Liver</strong>، بينما الـ NSAIDs تأثيرهم أكثر على الـ <strong>Kidney</strong>.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>⚠️ القاعدة الذهبية للتبديل الآمن (Combination Rule):</strong>
+          ✅ <strong>الصح:</strong> بدّل <strong>Paracetamol</strong> (سيتال/أبيمول) مع <strong>NSAID واحد</strong> زي <strong>Ibuprofen</strong> (بروفين/كونتافيفر) أو <strong>Diclofenac</strong> (دولفين).<br>
+          <em>أمثلة صح:</em> «شراب سيتال + لبوس دولفين» أو «لبوس سيتال + شراب كونتافيفر/بروفين».<br>
+          ❌ <strong>الممنوع تماماً (خطر على الكلى!):</strong> ممنوع تجمع اتنين NSAIDs مع بعض!<br>
+          ممنوع <strong>Contafever + Dolphin</strong> ❌ • ممنوع <strong>Contafever + Brufen</strong> ❌ • ممنوع <strong>Ibuprofen + Diclofenac</strong> ❌
+        </div>
+
+        <div class="img-gallery">
+          <div class="img-gallery-item">
+            <img src="images/lec2/cetal_supp_120.jpg" alt="Cetal Supp 120 mg" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Cetal Suppositories<small>120 mg</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/paramol_supp_125.jpg" alt="Paramol Supp 125 mg" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Paramol Suppositories<small>125 mg</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/cetal_supp_300.jpg" alt="Cetal Supp 300 mg" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Cetal Suppositories<small>300 mg</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/abimol_supp_300.jpg" alt="Abimol Supp 300 mg" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Abimol Suppositories<small>300 mg</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lec2 Card 5: IV Paracetamol -->
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">5. رابعاً: المحاليل الوريدية (IV Paracetamol — في العناية)</h2>
+          <div>
+            <span class="pill pill-rose ltr">1 g / 100 ml = 10 mg / ml</span>
+            <span class="pill pill-teal">المستشفى فقط</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="mini-card">
+            <h4>💧 الأصناف والتركيز</h4>
+            <ul>
+              <li>الأشهر: <strong>Perfalgan</strong>، والبدائل: <strong>Injectmol</strong> و <strong>Pyritrust</strong> (بص دايماً على المادة الفعالة).</li>
+              <li><strong>التركيز:</strong> زجاجة <code>100 ml</code> فيها <code>1 g / 100 ml</code> = <code>1000 mg / 100 ml</code> = <strong><code>10 mg / 1 ml</code></strong> (الكتابتين نفس المعنى).</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>⚡ تحشيشة العناية (Perfalgan IV)</h4>
+            <ul>
+              <li><strong>الجرعة = <code>1.5 × الوزن (سم)</code></strong>!</li>
+              <li>جاية من المعادلة: <span class="math-inline">(15 × Wt × 100) / 1000 = 1.5 × Wt</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>🚨 تحذير مهم جداً في الأطفال:</strong>
+          <strong>ممنوع تعلّق الزجاجة كاملة (100 سم) للطفل وخلاص زي الكبار!</strong> في الأطفال كل دواء ومحلول بيتحسب بالوزن؛ أي كمية زيادة ممكن تدخل الطفل في <strong>Drug Toxicity</strong> أو <strong>Overhydration (تورّم)</strong>.
+        </div>
+
+        <div class="img-gallery">
+          <div class="img-gallery-item">
+            <img src="images/lec2/perfalgan_iv.jpg" alt="Perfalgan 10 mg/ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Perfalgan IV Infusion<small>10 mg/ml (1 g / 100 ml)</small></div>
+          </div>
+          <div class="img-gallery-item">
+            <img src="images/lec2/injectmol_iv.jpg" alt="Injectmol 10 mg/ml" onclick="openLightbox(this.src)" />
+            <div class="img-gallery-cap">Injectmol IV Infusion<small>10 mg/ml (1 g / 100 ml)</small></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- TAB 3: CALCULATOR -->
     <section id="tab-calc" class="section-panel">
       <div class="card">
         <div class="card-header">
@@ -1158,7 +1487,11 @@
               <option value="emox90">E-Moxclav — 457 mg / 5 ml (Otitis Media • جرعة 90 • كل 12 ساعة)</option>
               <option value="zith15">Zithromax — 200 mg / 5 ml (جرعة 15 • مرة يومياً لمدة 5 أيام)</option>
               <option value="zith20">Zithromax — 200 mg / 5 ml (جرعة 20 • مرة يومياً لمدة 3 أيام)</option>
-              <option value="cetal">Cetal (Paracetamol) — 250 mg / 5 ml (جرعة 15 mg/kg/dose)</option>
+              <option value="cetal">Cetal / Temporal (Paracetamol) — 250 mg / 5 ml (جرعة 15 mg/kg/dose)</option>
+              <option value="fevano">Fevano (Paracetamol) — 200 mg / 5 ml (جرعة 15 mg/kg/dose)</option>
+              <option value="abimol">Abimol (Paracetamol) — 150 mg / 5 ml (جرعة 15 mg/kg/dose)</option>
+              <option value="paragesic">Paragesic Baby / Pyral — 120 mg / 5 ml (جرعة 15 mg/kg/dose)</option>
+              <option value="perfalgan">Perfalgan / Injectmol IV — 1000 mg / 100 ml (1.5 × الوزن)</option>
               <option value="ceft_im">Ceftriaxone IM — 1000 mg / 3 ml ماء معقم (جرعة 50 • مرة يومياً)</option>
               <option value="ceft_iv">Ceftriaxone IV — 1000 mg / 10 ml محلول ملح (جرعة 50 • مرة يومياً)</option>
               <option value="claforan">Claforan (3rd gen) — 1000 mg / 10 ml (جرعة 100/يوم • كل 12 ساعة)</option>
@@ -1289,6 +1622,51 @@
           </table>
         </div>
       </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">🌡️ ملخص الباراسيتامول السريع (المحاضرة 2)</h2>
+          <span class="pill pill-teal ltr">15 mg/kg/dose</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الشكل الدوائي</th>
+                <th>الأصناف والتركيزات</th>
+                <th>الجرعة / التحشيشة</th>
+                <th>ملاحظة ذهبية</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>نقط (Drops)</strong></td>
+                <td>Cetal / Abimol: <code>100 mg / 1 ml</code> (ثابت)</td>
+                <td><strong>1–2 نقطة / كجم</strong> كل 4–6 ساعات</td>
+                <td>آمنة من Day 1 لحديثي الولادة (وزن 4 كجم ← 4–8 نقط)</td>
+              </tr>
+              <tr>
+                <td><strong>شراب (Syrup)</strong></td>
+                <td>Cetal &amp; Temporal: <code>250/5</code><br>Fevano: <code>200/5</code> • Abimol: <code>150/5</code><br>Paragesic Baby &amp; Pyral: <code>120/5</code></td>
+                <td>بالمعادلة (<code>15 × Wt × 5 ÷ Conc</code>)<br><small>Cetal ≈ تلت الوزن • 120/5 ≈ نص الوزن</small></td>
+                <td>التركيزات مختلفة — راجع <strong>DrugEye</strong> ومتثبتش تحشيشة واحدة</td>
+              </tr>
+              <tr>
+                <td><strong>لبوس (Supp)</strong></td>
+                <td>Cetal: <code>120</code> و <code>300 mg</code> • Paramol: <code>125 mg</code><br>Abimol: <code>300 mg</code> • Paragesic: <code>500 mg</code></td>
+                <td>وزن الطفل × <code>15 mg/kg</code></td>
+                <td><strong>التبديل الآمن:</strong> Paracetamol + NSAID واحد فقط (ممنوع Contafever + Dolphin أو Brufen!)</td>
+              </tr>
+              <tr>
+                <td><strong>وريد (IV)</strong></td>
+                <td>Perfalgan / Injectmol / Pyritrust:<br><code>1 g / 100 ml</code> = <code>10 mg / ml</code></td>
+                <td><strong><code>1.5 × الوزن (سم)</code></strong></td>
+                <td>بالمستشفى فقط • ممنوع تعليق الزجاجة كاملة لتجنب Toxicity أو Overhydration</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
     <!-- TAB 4: QUIZ -->
@@ -1296,7 +1674,7 @@
       <div class="card">
         <div class="card-header">
           <h2 class="card-title">🩺 حالات امتياز للتدريب (اختبر نفسك)</h2>
-          <span class="pill pill-blue">8 حالات</span>
+          <span class="pill pill-blue">12 حالة</span>
         </div>
 
         <div class="quiz-item">
@@ -1377,6 +1755,45 @@
           </div>
           <div id="q8" class="quiz-feedback"><strong>الشرح:</strong> الحساب: <span class="math-inline">(15 × 8 × 5) / 250 = 600 / 250 = 2.4 ml</span> (حوالي <strong>2.5 سم</strong>). وبما إن الجرعة هي <code>mg/kg/dose</code> فالناتج هو الجرعة الواحدة مباشرة.</div>
         </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">9. (المحاضرة 2) طفل حديث ولادة (Neonate) وزنه 4 كجم وسخن، هتكتبله نقط سيتال (<code>100 mg / 1 ml</code>) كام نقطة؟</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q9')">من 4 إلى 8 نقط كل 4 إلى 6 ساعات عند اللزوم</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q9')">ممنوع الباراسيتامول لحديثي الولادة قبل 6 شهور</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q9')">20 نقطة مرة واحدة يومياً</button>
+          </div>
+          <div id="q9" class="quiz-feedback"><strong>الشرح:</strong> الباراسيتامول آمن من <strong>Day 1</strong>، وجرعة النقط (تركيز ثابت <code>100 mg / 1 ml</code>) هي <strong>1–2 نقطة لكل كجم</strong> ← لوزن 4 كجم = <strong>4 إلى 8 نقط</strong> كل 4–6 ساعات.</div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">10. (المحاضرة 2) طفل حرارته عالية ومش بتنزل بسهولة، أي Combination من دول <strong>آمن وصح</strong>؟</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q10')">شراب Contafever + لبوس Dolphin</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q10')">شراب Contafever + شراب Brufen</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q10')">شراب Cetal + لبوس Dolphin (أو لبوس Cetal + شراب Brufen)</button>
+          </div>
+          <div id="q10" class="quiz-feedback"><strong>الشرح:</strong> نبدّل <strong>Paracetamol</strong> (Liver) مع <strong>NSAID واحد فقط</strong> (Kidney) مثل Ibuprofen أو Diclofenac. أما الجمع بين اتنين NSAIDs (زي Contafever + Dolphin أو Brufen) فممنوع لخطورته على الكلى!</div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">11. (المحاضرة 2) في العناية، طفل وزنه 12 كجم محتاج Perfalgan IV (<code>1 g / 100 ml</code>). هياخد كام سم؟</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q11')">نعلّقله الزجاجة كاملة (100 سم)</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q11')">18 سم (1.5 × الوزن)</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q11')">6 سم (نص الوزن)</button>
+          </div>
+          <div id="q11" class="quiz-feedback"><strong>الشرح:</strong> تحشيشة الـ Perfalgan IV هي <strong>1.5 × الوزن</strong>: <span class="math-inline">(15 × 12 × 100) / 1000 = 18 ml</span>. وممنوع تعليق الزجاجة كاملة لتجنب Toxicity والـ Overhydration.</div>
+        </div>
+
+        <div class="quiz-item">
+          <div class="quiz-q">12. (المحاضرة 2) ليه مينفعش نثبّت قاعدة "تلت الوزن" لكل أدوية الباراسيتامول الشراب زي Abimol و Paragesic Baby؟</div>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, true, 'q12')">لأن التركيزات مختلفة (Cetal 250/5، Fevano 200/5، Abimol 150/5، Paragesic Baby 120/5) فلازم نحسب بالمعادلة</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, false, 'q12')">لأن كل أدوية الباراسيتامول الشراب تركيزها ثابت 100/1</button>
+          </div>
+          <div id="q12" class="quiz-feedback"><strong>الشرح:</strong> التركيز الثابت في <strong>النقط فقط</strong> (<code>100 mg / 1 ml</code>)، أما الشراب فتركيزاته مختلفة جداً، عشان كده نراجع التركيز من العلبة أو <strong>DrugEye</strong> ونعوّض في المعادلة على جرعة <code>15 mg/kg/dose</code>.</div>
+        </div>
       </div>
     </section>
 
@@ -1404,7 +1821,11 @@
       emox90:   { dose: 90,  vol: 5,   conc: 400,  freq: 2, note: '⚠️ جرعة عالية لحالات Acute Otitis Media — قسمنا على 400 لمدة من 7 إلى 10 أيام.' },
       zith15:   { dose: 15,  vol: 5,   conc: 200,  freq: 1, note: '💊 Zithromax (جرعة 15): مرة واحدة يومياً لمدة 5 أيام • قبل الأكل بساعة أو بعد الأكل بساعتين.' },
       zith20:   { dose: 20,  vol: 5,   conc: 200,  freq: 1, note: '💊 Zithromax (جرعة 20): مرة واحدة يومياً لمدة 3 أيام فقط • قبل الأكل بساعة أو بعد الأكل بساعتين.' },
-      cetal:    { dose: 15,  vol: 5,   conc: 250,  freq: 1, perDose: true, note: '🌡️ Cetal (Paracetamol 250 mg/5 ml): تم الحساب بـ 15 mg/kg/dose فالناتج هو الجرعة الواحدة مباشرة بدون قسمة.' },
+      cetal:     { dose: 15,  vol: 5,   conc: 250,  freq: 1, perDose: true, note: '🌡️ Cetal / Temporal (250 mg/5 ml): جرعة 15 mg/kg/dose (تقريباً تلت الوزن 0.3 × Wt) • الناتج للجرعة الواحدة.' },
+      fevano:    { dose: 15,  vol: 5,   conc: 200,  freq: 1, perDose: true, note: '🌡️ Fevano (200 mg/5 ml): جرعة 15 mg/kg/dose • الناتج هو الجرعة الواحدة مباشرة.' },
+      abimol:    { dose: 15,  vol: 5,   conc: 150,  freq: 1, perDose: true, note: '🌡️ Abimol (150 mg/5 ml): تركيزه 150 مش 250 زي السيتال! الناتج هو الجرعة الواحدة مباشرة.' },
+      paragesic: { dose: 15,  vol: 5,   conc: 120,  freq: 1, perDose: true, note: '🌡️ Paragesic Baby / Pyral (120 mg/5 ml — بالوحدة الصحية): تقريباً نص الوزن • الناتج هو الجرعة الواحدة.' },
+      perfalgan: { dose: 15,  vol: 100, conc: 1000, freq: 1, perDose: true, note: '💧 Perfalgan / Injectmol IV (1 g/100 ml = 10 mg/ml): تحشيشة العناية = 1.5 × الوزن (سم) • ممنوع تعليق الزجاجة كاملة!' },
       ceft_im:  { dose: 50,  vol: 3,   conc: 1000, freq: 1, note: '💉 Ceftriaxone IM: يُحل في 2–3 سم ماء معقم (ممنوع ملح) • اختبار حساسية أساسي! (لوزن < 10 كجم يفضّل تركيز 500 mg).' },
       ceft_iv:  { dose: 50,  vol: 10,  conc: 1000, freq: 1, note: '💧 Ceftriaxone IV (بالمستشفى فقط): يُحل في 10 سم ملح أو جلوكوز (ممنوع Ringer) • اسحب الجرعة واستكملها لـ 10 سم ملح + اختبار حساسية.' },
       claforan: { dose: 100, vol: 10,  conc: 1000, freq: 2, note: '💉 Claforan: 50 mg/kg/dose كل 12 ساعة (100/يوم). عدّل حجم الحل حسب الأمبول.' },
@@ -1530,7 +1951,7 @@
     function setSpeed(rate, btn) {
       currentSpeed = rate;
       audioEl.playbackRate = rate;
-      document.querySelectorAll('.speed-btns .audio-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('#speedBtns1 .audio-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
     }
 
@@ -1541,6 +1962,70 @@
     });
 
     renderChapters();
+
+    // Audio Lecture 2 Playlist
+    const lec2Tracks = [
+      { title: 'مقدمة خافضات الحرارة والباراسيتامول (الأمان والجرعة)', src: 'audio/lec2_01.mp3' },
+      { title: 'النقط الفموية (Oral Drops): الجرعة والتركيز', src: 'audio/lec2_02.mp3' },
+      { title: 'الشراب (Syrup): اختلاف التركيزات وحساب المعادلة', src: 'audio/lec2_03.mp3' },
+      { title: 'اللبوس (Suppositories) وقواعد التبديل الآمن (Combination)', src: 'audio/lec2_04.mp3' },
+      { title: 'مراجعة تركيزات السيتال وأهمية تطبيق DrugEye', src: 'audio/lec2_05.mp3' },
+      { title: 'المحاليل الوريدية (IV Paracetamol) وتحشيشة 1.5 × الوزن', src: 'audio/lec2_06.mp3' },
+      { title: 'ملاحظة تركيز Perfalgan (10 mg/ml = 1000 mg/100 ml)', src: 'audio/lec2_07.mp3' }
+    ];
+
+    let currentTrack2 = 0;
+    let currentSpeed2 = 1;
+    const audioEl2 = document.getElementById('lec2Audio');
+
+    function renderChapters2() {
+      const list = document.getElementById('chapterList2');
+      list.innerHTML = lec2Tracks.map((t, i) =>
+        `<button class="chapter-item ${i === currentTrack2 ? 'active' : ''}" onclick="loadTrack2(${i}, true)">
+          <span class="chapter-num">${i + 1}</span>
+          <span>${t.title}</span>
+        </button>`
+      ).join('');
+    }
+
+    function loadTrack2(idx, autoPlay) {
+      currentTrack2 = idx;
+      audioEl2.src = lec2Tracks[idx].src;
+      audioEl2.playbackRate = currentSpeed2;
+      document.getElementById('audioTrackTitle2').textContent =
+        `الجزء ${idx + 1} من ${lec2Tracks.length}: ${lec2Tracks[idx].title}`;
+      renderChapters2();
+      if (autoPlay) {
+        audioEl.pause();
+        audioEl2.play().catch(() => {});
+      }
+    }
+
+    function prevTrack2() {
+      if (currentTrack2 > 0) loadTrack2(currentTrack2 - 1, true);
+    }
+
+    function nextTrack2() {
+      if (currentTrack2 < lec2Tracks.length - 1) loadTrack2(currentTrack2 + 1, true);
+    }
+
+    function setSpeed2(rate, btn) {
+      currentSpeed2 = rate;
+      audioEl2.playbackRate = rate;
+      document.querySelectorAll('#speedBtns2 .audio-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    audioEl2.addEventListener('ended', () => {
+      if (currentTrack2 < lec2Tracks.length - 1) {
+        loadTrack2(currentTrack2 + 1, true);
+      }
+    });
+
+    audioEl.addEventListener('play', () => audioEl2.pause());
+    audioEl2.addEventListener('play', () => audioEl.pause());
+
+    renderChapters2();
 
     // Initial calculation
     calculateDose();
