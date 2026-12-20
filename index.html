@@ -1290,11 +1290,11 @@
       <div class="audio-card">
         <div class="card-header" style="margin-bottom: 12px; padding-bottom: 10px;">
           <h2 class="card-title">🎧 استمع للمحاضرة الثانية (خافضات الحرارة كاملة)</h2>
-          <span class="pill pill-teal">10 أجزاء • تشغيل متواصل</span>
+          <span class="pill pill-teal">11 جزء • تشغيل متواصل</span>
         </div>
 
         <div class="audio-now">
-          <span id="audioTrackTitle2">الجزء 1 من 10: مقدمة خافضات الحرارة والباراسيتامول</span>
+          <span id="audioTrackTitle2">الجزء 1 من 11: مقدمة خافضات الحرارة والباراسيتامول</span>
         </div>
 
         <audio id="lec2Audio" class="audio-el" controls preload="metadata" src="audio/lec2_01.mp3">
@@ -1590,6 +1590,12 @@
           • <strong>الاستثناء الوحيد المشهور (Contafever-N — عليه فراولة برضه!):</strong> تركيزه <strong>الضعف <code>200 mg / 5 ml</code></strong> ← الجرعة = <strong>ربع الوزن (سم)</strong> كل 8 ساعات (<span class="math-inline">(10 × Wt × 5) / 200 = 0.25 × Wt</span> — مثال: 10 كجم ← <strong>2.5 سم</strong> مش 5 سم!).
         </div>
 
+        <div class="callout callout-pearl">
+          <strong>🎯 العمر المستهدف والحد الأقصى للبروفين (نقطة أمان مهمة جداً):</strong>
+          • <strong>Brufen (<code>100 mg / 5 ml</code>):</strong> من عمر <strong>6 شهور</strong> لحد <strong>قبل 6 سنين</strong>؛ وبعد <strong>6 سنين</strong> (أو الأوزان الكبيرة) نكتب <strong>Contafever-N (<code>200 mg / 5 ml</code>)</strong> عشان تركيزه أعلى فالعلبة تكفي الطفل (نفس فكرة اختيار التركيز الأعلى في المضادات الحيوية).<br>
+          • <strong>الحد الأقصى للجرعة (Max / Toxic Limit):</strong> الموضوع مش مفتوح بدون حد! في البروفين (<code>100 mg / 5 ml</code>) الحد الأقصى اليومي <code>450 mg/day</code> (≈ <code>22.5 ml/day</code>) ← يعني <strong>بحد أقصى من 7.5 إلى 8 سم كل 8 ساعات</strong> وممنوع نزوّد عن كده (مثلاً لو طفل وزنه 30 كجم أو Obese <strong>ممنوع</strong> ندّيله 15 سم، بنثبّت عند الحد الأقصى!).
+        </div>
+
         <div class="callout callout-warn">
           <strong>⚠️ محاذير وموانع الإيبوبروفين (مهمة جداً في الاستقبال والوحدة):</strong>
           • <strong>ممنوع مع القيء أو الجفاف أو النزلات المعوية (Vomiting / Dehydration / Gastroenteritis):</strong> لأنه بيعمل <strong>Gastritis / Ulceration</strong>، ومع الجفاف ممكن يدخل الطفل في <strong>Acute Kidney Injury (AKI)</strong>!<br>
@@ -1854,7 +1860,7 @@
                   <strong>Marcofen (لبوس):</strong> <code>100 / 300 / 600 mg</code>
                 </td>
                 <td><code>10 mg/kg/dose</code> كل 8 ساعات<br><strong>Brufen = نص الوزن</strong><br><strong>Contafever-N = ربع الوزن</strong></td>
-                <td><strong>فوق 6 شهور فقط</strong> • ممنوع مع القيء / الجفاف / GE (خطر AKI و Gastritis)</td>
+                <td><strong>فوق 6 شهور فقط</strong> • البروفين من 6 شهور لـ 6 سنين (بحد أقصى <code>7.5–8 سم</code> كل 8 ساعات) وبعدها Contafever-N • ممنوع مع القيء / الجفاف / GE (خطر AKI و Gastritis)</td>
               </tr>
               <tr>
                 <td><strong>Diclofenac (لبوس)</strong></td>
@@ -2058,7 +2064,7 @@
       abimol:    { dose: 15,  vol: 5,   conc: 150,  freq: 1, perDose: true, note: '🌡️ Abimol (150 mg/5 ml): تركيزه 150 مش 250 زي السيتال! الناتج هو الجرعة الواحدة مباشرة.' },
       paragesic: { dose: 15,  vol: 5,   conc: 120,  freq: 1, perDose: true, note: '🌡️ Paragesic Baby / Pyral (120 mg/5 ml — بالوحدة الصحية): تقريباً نص الوزن • الناتج هو الجرعة الواحدة.' },
       perfalgan:  { dose: 15,  vol: 100, conc: 1000, freq: 1, perDose: true, note: '💧 Perfalgan / Injectmol IV (1 g/100 ml = 10 mg/ml): تحشيشة العناية = 1.5 × الوزن (سم) • ممنوع تعليق الزجاجة كاملة!' },
-      brufen:     { dose: 10,  vol: 5,   conc: 100,  freq: 1, perDose: true, note: '🔥 Brufen / Maffo / Megafen-N (100 mg/5 ml): نص الوزن كل 8 ساعات • فوق 6 شهور فقط • يُتجنب مع القيء والجفاف!' },
+      brufen:     { dose: 10,  vol: 5,   conc: 100,  freq: 1, perDose: true, maxSingleMl: 7.5, note: '🔥 Brufen / Maffo (100 mg/5 ml): نص الوزن كل 8 ساعات (من 6 شهور لـ 6 سنين) • الحد الأقصى 7.5–8 سم/جرعة (450 mg/يوم) — يُتجنب مع القيء والجفاف!' },
       contafever: { dose: 10,  vol: 5,   conc: 200,  freq: 1, perDose: true, note: '⚠️ Contafever-N (200 mg/5 ml — الضعف!): ربع الوزن كل 8 ساعات • فوق 6 شهور فقط • يُتجنب مع القيء والجفاف!' },
       ceft_im:  { dose: 50,  vol: 3,   conc: 1000, freq: 1, note: '💉 Ceftriaxone IM: يُحل في 2–3 سم ماء معقم (ممنوع ملح) • اختبار حساسية أساسي! (لوزن < 10 كجم يفضّل تركيز 500 mg).' },
       ceft_iv:  { dose: 50,  vol: 10,  conc: 1000, freq: 1, note: '💧 Ceftriaxone IV (بالمستشفى فقط): يُحل في 10 سم ملح أو جلوكوز (ممنوع Ringer) • اسحب الجرعة واستكملها لـ 10 سم ملح + اختبار حساسية.' },
@@ -2108,7 +2114,10 @@
         : `${singleMl.toFixed(2)} سم ${freqLabels[freq]} (عملياً تقريباً ${rounded} سم)`;
 
       const noteText = presets[presetKey] ? presets[presetKey].note : 'تأكد من مراجعة الجرعة القصوى للطفل لو وزنه كبير (أو عمره 12 سنة فأكثر).';
-      document.getElementById('resNote').textContent = noteText;
+      const maxWarn = (presets[presetKey] && presets[presetKey].maxSingleMl && singleMl > presets[presetKey].maxSingleMl)
+        ? ` 🚨 تنبيه: الجرعة المحسوبة تجاوزت الحد الأقصى (${presets[presetKey].maxSingleMl}–8 سم كل 8 ساعات)! ثبّت عند الحد الأقصى أو انتقل لـ Contafever-N.`
+        : '';
+      document.getElementById('resNote').textContent = noteText + maxWarn;
 
       document.getElementById('resSteps').innerHTML =
         `<strong>خطوات الحساب:</strong><br>` +
@@ -2208,7 +2217,8 @@
       { title: 'ملاحظة تركيز Perfalgan (10 mg/ml = 1000 mg/100 ml)', src: 'audio/lec2_07.mp3' },
       { title: 'مراجعة الباراسيتامول + شرح الإيبوبروفين (Brufen vs Contafever-N)', src: 'audio/lec2_08.mp3' },
       { title: 'الديكلوفيناك صوديوم وبوتاسيوم (Dolphin و Catafly) وتحذير أدوية البرد', src: 'audio/lec2_09.mp3' },
-      { title: 'جرعة الديكلوفيناك (Oral / Parenteral) ومنعه في العدوى الفيروسية', src: 'audio/lec2_10.mp3' }
+      { title: 'جرعة الديكلوفيناك (Oral / Parenteral) ومنعه في العدوى الفيروسية', src: 'audio/lec2_10.mp3' },
+      { title: 'تأكيد مهم: العمر المستهدف والحد الأقصى للبروفين (7.5–8 سم) vs Contafever-N', src: 'audio/lec2_11.mp3' }
     ];
 
     let currentTrack2 = 0;
